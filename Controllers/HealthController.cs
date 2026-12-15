@@ -10,6 +10,11 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
     [Route("api/[controller]")]
     public class HealthController : ControllerBase
     {
-        
+        [HttpGet]
+
+        public ActionResult ApiHealth()
+        {
+            return Ok("API is running");
+        }
     }
 }
