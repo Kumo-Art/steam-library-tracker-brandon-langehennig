@@ -36,10 +36,6 @@ namespace steam_library_tracker_brandon_langehennig2.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Image")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<bool>("InLibrary")
                         .HasColumnType("bit");
 

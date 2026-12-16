@@ -12,7 +12,7 @@ using api.data;
 namespace steam_library_tracker_brandon_langehennig2.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261215231533_init")]
+    [Migration("20261216015942_init")]
     partial class init
     {
         /// <inheritdoc />
@@ -38,10 +38,6 @@ namespace steam_library_tracker_brandon_langehennig2.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
-
-                    b.Property<string>("Image")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("InLibrary")
                         .HasColumnType("bit");

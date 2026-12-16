@@ -21,8 +21,6 @@ namespace api.Models
 
         public int Rating { get; set; }
 
-        public string Image {get;set;} = string.Empty;
-
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     }

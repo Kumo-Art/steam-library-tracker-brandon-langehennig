@@ -1,5 +1,7 @@
 using api.data;
 using Microsoft.EntityFrameworkCore;
+using steam_library_tracker_brandon_langehennig2.Repos;
+using steam_library_tracker_brandon_langehennig2.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,9 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IGamesRepository, GamesRepository>();
+builder.Services.AddScoped<IGamesServices, GamesServices>();
 
 var app = builder.Build();
 
