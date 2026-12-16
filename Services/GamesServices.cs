@@ -71,7 +71,7 @@ namespace steam_library_tracker_brandon_langehennig2.Services
             {
                 return null;
             }
-
+            
             game.Name = dto.Name;
             game.InLibrary = dto.InLibrary;
             game.OnWishlist = dto.OnWishlist;

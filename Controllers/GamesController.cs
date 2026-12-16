@@ -21,7 +21,7 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
 
         [HttpGet]
 
-        public async Task<ActionResult<List<GamesResponseDto>>> GetAllAsync()
+        public async Task<ActionResult<List<GamesResponseDto>>> GetAll()
         {
             return Ok(await _services.GetAllAsync());
         }
@@ -31,7 +31,7 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
 
         [HttpGet("getbyid/{id}")]
 
-        public async Task<ActionResult<GamesResponseDto>> GetByIdAsync(int id)
+        public async Task<ActionResult<GamesResponseDto>> GetById(int id)
         {
             GamesResponseDto? game = await _services.GetByIdAsync(id);
 
@@ -45,12 +45,12 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
 
         [HttpPost("add")]
          
-         public async Task<ActionResult<GamesResponseDto>> AddGameAsync([FromBody] GamesCreateDto dto)
+         public async Task<ActionResult<GamesResponseDto>> AddGame([FromBody] GamesCreateDto dto)
         {
               GamesResponseDto game = await _services.CreatedAsync(dto);
 
               return CreatedAtAction(
-                  nameof(GetByIdAsync),
+                  nameof(GetById),
                   new{id = game.Id},
                   game
               );
@@ -59,7 +59,7 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
 
         [HttpPut("update/{id}")]
         
-        public async Task<ActionResult<GamesResponseDto>> UpdateAsync(int id, [FromBody] GamesUpdateDto dto)
+        public async Task<ActionResult<GamesResponseDto>> Update(int id, [FromBody] GamesUpdateDto dto)
         {
             GamesResponseDto? game = await _services.UpdateAsync(id,dto);
 
@@ -75,7 +75,7 @@ namespace steam_library_tracker_brandon_langehennig2.Controllers
 
         [HttpDelete("delete/{id}")]
 
-        public async Task<IActionResult> DeleteAsync(int id)
+        public async Task<IActionResult> Delete(int id)
         {
             bool isDeleted = await _services.DeleteAsync(id);
 
