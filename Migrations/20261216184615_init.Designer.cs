@@ -12,7 +12,7 @@ using api.data;
 namespace steam_library_tracker_brandon_langehennig2.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261216015942_init")]
+    [Migration("20261216184615_init")]
     partial class init
     {
         /// <inheritdoc />
