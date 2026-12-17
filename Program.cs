@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Frontend", policy =>
     {
-        policy.WithOrigins("")
+        policy.WithOrigins("http://localhost:3000")
         //this allows our content-type
         .AllowAnyHeader()
         //this allows our GET, POST, PUT etc.
